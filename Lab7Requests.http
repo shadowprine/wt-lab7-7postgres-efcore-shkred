@@ -1,0 +1,48 @@
+GET http://localhost:10000/api/tracks
+Accept: application/json
+
+###
+
+POST http://localhost:10000/api/tracks
+Content-Type: application/json
+
+{
+  "title": "Midnight Walk",
+  "artistName": "Neon Horizon",
+  "albumTitle": "Midnight Walk",
+  "genre": "Electronic",
+  "durationSeconds": 198,
+  "releaseYear": 2026,
+  "trackType": "Студийная запись",
+  "coverImage": "/images/covers/default.svg",
+  "isAvailable": true
+}
+
+###
+
+PUT http://localhost:10000/api/tracks/11
+Content-Type: application/json
+
+{
+  "title": "Midnight Walk (Updated)",
+  "artistName": "Neon Horizon",
+  "albumTitle": "Midnight Walk",
+  "genre": "Electronic",
+  "durationSeconds": 205,
+  "releaseYear": 2026,
+  "trackType": "Студийная запись",
+  "coverImage": "/images/covers/default.svg",
+  "isAvailable": true
+}
+
+###
+
+GET http://localhost:10000/api/tracks/11
+
+###
+
+DELETE http://localhost:10000/api/tracks/11
+
+###
+
+GET http://localhost:10000/api/tracks/11

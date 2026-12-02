@@ -1,0 +1,13 @@
+.vs/
+.vscode/
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+.DS_Store
+
+.env
+.env.*
+*.local.json
+appsettings.Development.json
