@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: wt_lab7
+      POSTGRES_USER: wt7_user
+      POSTGRES_PASSWORD: ${WT7_DB_PASSWORD:?Set WT7_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - wt7data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wt7_user -d wt_lab7"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    environment:
+      ConnectionStrings__DefaultConnection: Host=db;Port=5432;Database=wt_lab7;Username=wt7_user;Password=${WT7_DB_PASSWORD}
+      PORT: 10000
+    ports:
+      - "127.0.0.1:10000:10000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  wt7data:
