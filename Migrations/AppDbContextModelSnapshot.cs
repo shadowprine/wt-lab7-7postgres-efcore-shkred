@@ -51,6 +51,13 @@ namespace WtLab7Music.MinimalApi.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasDefaultValueSql("now()");
 
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)")
+                        .HasDefaultValue("");
+
                     b.Property<int>("DurationSeconds")
                         .HasColumnType("integer");
 
@@ -87,6 +94,7 @@ namespace WtLab7Music.MinimalApi.Migrations
                             ArtistName = "Neon Horizon",
                             CoverImage = "/images/covers/city-lights.svg",
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "",
                             DurationSeconds = 214,
                             Genre = "Electronic",
                             IsAvailable = true,
@@ -101,6 +109,7 @@ namespace WtLab7Music.MinimalApi.Migrations
                             ArtistName = "Luna Vale",
                             CoverImage = "/images/covers/blue-waves.svg",
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "",
                             DurationSeconds = 203,
                             Genre = "Pop",
                             IsAvailable = true,
@@ -115,6 +124,7 @@ namespace WtLab7Music.MinimalApi.Migrations
                             ArtistName = "Neon Horizon",
                             CoverImage = "/images/covers/night-drive.svg",
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "",
                             DurationSeconds = 312,
                             Genre = "Electronic",
                             IsAvailable = true,
@@ -129,6 +139,7 @@ namespace WtLab7Music.MinimalApi.Migrations
                             ArtistName = "Luna Vale",
                             CoverImage = "/images/covers/blue-waves-remix.svg",
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "",
                             DurationSeconds = 226,
                             Genre = "Pop",
                             IsAvailable = true,
@@ -143,6 +154,7 @@ namespace WtLab7Music.MinimalApi.Migrations
                             ArtistName = "The Echoes",
                             CoverImage = "/images/covers/first-light.svg",
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "",
                             DurationSeconds = 185,
                             Genre = "Rock",
                             IsAvailable = true,
@@ -157,6 +169,7 @@ namespace WtLab7Music.MinimalApi.Migrations
                             ArtistName = "Luna Vale",
                             CoverImage = "/images/covers/golden-hour.svg",
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "",
                             DurationSeconds = 198,
                             Genre = "Pop",
                             IsAvailable = true,
@@ -171,6 +184,7 @@ namespace WtLab7Music.MinimalApi.Migrations
                             ArtistName = "The Echoes",
                             CoverImage = "/images/covers/northern-sky.svg",
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "",
                             DurationSeconds = 275,
                             Genre = "Rock",
                             IsAvailable = false,

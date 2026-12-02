@@ -35,5 +35,8 @@ public class TrackInputModel
     [RegularExpression("^/images/covers/[a-z0-9-]+\\.svg$", ErrorMessage = "Укажите корректный путь к SVG-обложке.")]
     public string CoverImage { get; set; } = "/images/covers/default.svg";
 
+    [StringLength(300)]
+    public string Description { get; set; } = string.Empty;
+
     public bool IsAvailable { get; set; } = true;
 }

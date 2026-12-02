@@ -17,6 +17,8 @@ public class Track
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
+    public string Description { get; set; } = string.Empty;
+
     public string DurationText => $"{DurationSeconds / 60}:{DurationSeconds % 60:00}";
     public string AvailabilityText => IsAvailable ? "Доступен" : "Скрыт";
 }

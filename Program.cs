@@ -29,7 +29,7 @@ app.MapGet("/", () => Results.Text("Minimal API работает! PostgreSQL + E
 app.MapGet("/api/info", () => Results.Ok(new
 {
     Application = "Music Library API", Technology = "ASP.NET Core Minimal API",
-    Database = "PostgreSQL", ORM = "Entity Framework Core", Version = "1.0", Variant = 13
+    Database = "PostgreSQL", ORM = "Entity Framework Core", Version = "1.1", Variant = 13
 }));
 
 var tracks = app.MapGroup("/api/tracks").WithTags("Tracks");
@@ -115,6 +115,7 @@ static void ApplyInput(Track track, TrackInputModel input)
     track.TrackType = input.TrackType.Trim();
     track.CoverImage = input.CoverImage.Trim();
     track.IsAvailable = input.IsAvailable;
+    track.Description = input.Description?.Trim() ?? "";
 }
 
 static Dictionary<string, string[]> Validate(TrackInputModel input)
